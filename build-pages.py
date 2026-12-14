@@ -17,9 +17,130 @@ def page_html(p,entry):
 def link(p,i,entry):
     selected=' aria-current="page"' if p==entry else ''
     return f'      <a data-page-link="{p["id"]}" href="{url(p)}"{selected}><span>{i:02}</span>{escape(p["name"])}</a>'
-for n,entry in enumerate(pages,1):
-    html=shell.replace('{{title}}',escape(title(entry))).replace('{{id}}',entry['id'])
-    html=html.replace('{{number}}',f'{n:02}').replace(' / 05</span>',f' / {len(pages):02}</span>')
-    html=html.replace('{{links}}','\n'.join(link(p,i,entry) for i,p in enumerate(pages,1)))
-    html=html.replace('{{pages}}','\n'.join(page_html(p,entry) for p in pages))
-    (dest/entry['file']).write_text(html)
+# SEO and AI search optimization
+
+base = 'https://bipasha-biswas.bipashab497.workers.dev/'
+
+descriptions = {
+    'intro': 'Bipasha Biswas is a full stack developer, web designer and KIIT computer science student in Bhubaneswar. Explore her projects, resume and contact details.',
+
+    'work': 'Explore five projects by Bipasha Biswas, including SyncSpace, SentinelDocs and Doudou Cat, with technical details, source code and demos.',
+
+    'resume': 'Explore the resume of Bipasha Biswas, including her technical skills, software development experience, education and achievements.',
+
+    'moodboard': 'Explore the Pinterest mood board of Bipasha Biswas featuring photography, pencil sketches, art and creative inspiration.',
+
+    'contact': 'Contact Bipasha Biswas for web development, full stack engineering, web design and project collaborations.'
+}
+
+
+def canonical(p):
+    if p['id'] == 'intro':
+        return base
+    return base + Path(p['file']).stem
+
+
+def metadata(p):
+    tags = [
+        '<meta name="robots" content="index, follow, max-image-preview:large">',
+
+        f'<meta name="description" content="{escape(descriptions[p["id"]])}">',
+
+        '<meta name="author" content="Bipasha Biswas">',
+
+        f'<link rel="canonical" href="{canonical(p)}">',
+
+        '<meta property="og:type" content="website">',
+
+        f'<meta property="og:title" content="{escape(title(p))}">',
+
+        f'<meta property="og:description" content="{escape(descriptions[p["id"]])}">',
+
+        f'<meta property="og:url" content="{canonical(p)}">',
+
+        f'<meta property="og:image" content="https://bipasha-biswas.pages.dev/media/linkedin-banner.png">',
+
+        '<meta name="twitter:card" content="summary">',
+
+        f'<meta name="twitter:title" content="{escape(title(p))}">',
+
+        f'<meta name="twitter:description" content="{escape(descriptions[p["id"]])}">',
+
+        f'<meta name="twitter:image" content="https://bipasha-biswas.pages.dev/media/linkedin-banner.png">'
+    ]
+
+    if p['id'] == 'intro':
+        person = {
+            "@context": "https://schema.org",
+            "@type": "Person",
+            "name": "Bipasha Biswas",
+            "url": base,
+            "image": base + "media/bipasha-biswas.jpg",
+            "jobTitle": "Full Stack Developer & Web Designer",
+            "sameAs": [
+                "https://github.com/BipashaBi",
+                "https://www.linkedin.com/in/bipasha-biswas-9jan2005/"
+            ],
+            "knowsAbout": [
+                "Full Stack Development",
+                "Web Design",
+                "JavaScript",
+                "TypeScript",
+                "React",
+                "Next.js",
+                "Python",
+                "C++",
+                "Node.js",
+                "Go"
+            ]
+        }
+
+        tags.append(
+            '<script type="application/ld+json">'
+            + json.dumps(person)
+            + '</script>'
+        )
+
+    return '\n  '.join(tags)
+for n, entry in enumerate(pages, 1):
+
+    html = shell.replace(
+        '{{title}}', escape(title(entry))
+    ).replace(
+        '{{id}}', entry['id']
+    )
+
+    # Generate SEO and AI metadata
+    html = html.replace(
+        '{{metadata}}', metadata(entry)
+    )
+
+    html = html.replace(
+        '{{number}}', f'{n:02}'
+    ).replace(
+        ' / 05</span>', f' / {len(pages):02}</span>'
+    )
+
+    html = html.replace(
+        '{{links}}',
+        '\n'.join(
+            link(p, i, entry)
+            for i, p in enumerate(pages, 1)
+        )
+    )
+
+    html = html.replace(
+        '{{pages}}',
+        '\n'.join(
+            page_html(p, entry) for p in pages
+        )
+    )
+
+    (dest / entry['file']).write_text(
+        html,
+        encoding='utf-8'
+    )
+
+    print(f"Successfully generated {entry['file']}")
+
+print("All 5 portfolio pages generated with SEO metadata!")

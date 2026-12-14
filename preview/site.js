@@ -174,15 +174,12 @@ reduced.addEventListener('change',syncMedia);
 document.addEventListener('visibilitychange',syncMedia);
 syncMedia();
 
-// Keep the introduction on the owner's local time, even across device time zones.
+// Start with the browser clock. An unavailable lookup should never show the owner's city.
 (() => {
-  const { city, country, timeZone } = portfolio.intro;
-  $('#intro-place').textContent = [city, country].join(', ');
+  const place = $('#intro-place');
   const time = $('#time');
-  const clock = new Intl.DateTimeFormat('en-GB', {
-    timeZone, hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
-    timeZoneName: 'shortOffset'
-  });
+  const options = {hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZoneName: 'shortOffset'};
+  let clock = new Intl.DateTimeFormat('en-GB', options);
   let timer;
   function tick() {
     clearTimeout(timer);
@@ -192,9 +189,40 @@ syncMedia();
     time.textContent = clock.format(now);
     timer = setTimeout(tick, 60000 - now.getTime() % 60000);
   }
+  place.textContent = 'Local time';
   tick();
   document.addEventListener('visibilitychange', tick);
   window.addEventListener('pageshow', tick);
+
+  async function showVisitor() {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 5000);
+    try {
+      const response = await fetch(portfolio.intro.locationUrl, {
+        cache: 'no-store', credentials: 'omit', signal: controller.signal
+      });
+      if (!response.ok) return;
+      const data = await response.json();
+      const code = data.country?.toUpperCase();
+      if (!code || !/^[A-Z]{2}$/.test(code) || code === 'XX' || code === 'ZZ') return;
+      const country = typeof Intl.DisplayNames === 'function'
+        ? new Intl.DisplayNames(['en'], {type: 'region'}).of(code) : code;
+      let city = data.city?.trim() || '';
+      // Older IP databases can still return the former name of Sri Vijaya Puram.
+      if (code === 'IN' && /^(port[ -]?blair|sri[ -]?vijaya[ -]?puram)$/i.test(city)) {
+        city = 'Sri Vijaya Puram';
+      }
+      if (data.timeZone) {
+        try {
+          clock = new Intl.DateTimeFormat('en-GB', {...options, timeZone: data.timeZone});
+        } catch { /* Keep the browser's time zone if this one is unsupported. */ }
+      }
+      place.textContent = [city, country].filter(Boolean).join(', ');
+      tick();
+    } catch { /* Offline or static-only hosting retains the local clock. */ }
+    finally { clearTimeout(timeout); }
+  }
+  showVisitor();
 })();
 const menuButton = $('.menu-toggle');
 const menu = $('#menu');

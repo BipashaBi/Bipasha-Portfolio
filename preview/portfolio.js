@@ -15,8 +15,7 @@ const portfolio = {
   audioGain: { introduction: 1, workAndResume: .85, thankYou: 1.88 },
   intro: {
     track: 'introduction',
-    // Bhubaneswar observes India Standard Time throughout the year.
-    city: 'Bhubaneswar', country: 'India', timeZone: 'Asia/Kolkata',
+    locationUrl: '/api/location',
     videoUrl: 'media/intro.mp4?v=3', posterUrl: 'media/intro.jpg?v=3',
     hasGifBackground: false, gifUrl: ''
   },
