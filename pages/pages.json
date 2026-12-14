@@ -1,0 +1,27 @@
+[
+  {
+    "id": "intro",
+    "name": "Introduction",
+    "file": "index.html"
+  },
+  {
+    "id": "work",
+    "name": "Selected Work",
+    "file": "selected-work.html"
+  },
+  {
+    "id": "resume",
+    "name": "My Resume",
+    "file": "resume.html"
+  },
+  {
+    "id": "moodboard",
+    "name": "Pinterest Mood Board",
+    "file": "moodboard.html"
+  },
+  {
+    "id": "contact",
+    "name": "Thank You",
+    "file": "thank-you.html"
+  }
+]

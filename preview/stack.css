@@ -1,0 +1,163 @@
+/* The normal-flow page is the timeline. Its contents move independently. */
+main{background:#110e10}
+.page{position:relative;isolation:isolate;scroll-snap-align:start}
+.page .scene{transform-origin:50% calc(100% - 50dvh);outline:none}
+@keyframes settle-page{
+  from{border-radius:var(--curl) var(--curl) 0 0;box-shadow:0 -1.6rem 4rem #09050885}
+  78%{border-radius:var(--curl) var(--curl) 0 0;box-shadow:0 -1rem 3rem #09050873}
+  to{border-radius:0;box-shadow:0 0 0 transparent}
+}
+@keyframes tuck-page{
+  from{transform:none;opacity:1}
+  to{transform:translateY(96dvh) scale(.92);opacity:.42}
+}
+@media(prefers-reduced-motion:no-preference){
+  .page{--curl:clamp(1.6rem,4.2vw,4.8rem)}
+  @supports (animation-timeline:view()) and (animation-range:exit 0% exit 100%){
+    .page{view-timeline:--sheet block}
+    .page>.scene{
+      animation:settle-page linear both,tuck-page linear backwards;
+      animation-duration:auto;
+      animation-timeline:--sheet;
+      animation-range:entry 0% entry 100%,exit 0% exit 100%;
+    }
+  }
+  @supports not ((animation-timeline:view()) and (animation-range:exit 0% exit 100%)){
+    .page>.scene{
+      --edge:calc(var(--curl) * min(1, var(--enter,0) * 4.55));
+      border-radius:var(--edge) var(--edge) 0 0;
+      box-shadow:0 calc(-1rem * var(--enter,0)) calc(4rem * var(--enter,0)) #09050880;
+      transform:translateY(calc(96dvh * var(--leave,0))) scale(calc(1 - .08 * var(--leave,0)));
+      opacity:calc(1 - .58 * var(--leave,0));
+    }
+  }
+}
+/* The oval, orbit and glints move together. Scroll deepens the glass blur.
+   Start when the intro reaches the top, including on short phone screens. */
+@media(prefers-reduced-motion:no-preference){
+  /* A short wheel stroke must be able to stop partway through the zoom. */
+  .page[data-id="intro"]{scroll-snap-align:none}
+  #intro .portrait{--push:.14}
+  @supports (animation-timeline:view()) and (animation-range:exit 0% exit 100%){
+    @keyframes portrait-approach{
+      from{transform:scale(1)}
+      to{transform:scale(calc(1 + var(--push)))}
+    }
+    @keyframes portrait-focus{
+      from{
+        -webkit-backdrop-filter:blur(var(--haze)) var(--glass-color);
+        backdrop-filter:blur(var(--haze)) var(--glass-color);
+      }
+      to{
+        -webkit-backdrop-filter:blur(calc(var(--haze) + var(--depth))) var(--glass-color);
+        backdrop-filter:blur(calc(var(--haze) + var(--depth))) var(--glass-color);
+      }
+    }
+    #intro .portrait,#intro .frame::before{
+      animation:portrait-approach auto cubic-bezier(.32,.15,.59,.84) both;
+      animation-timeline:--sheet;
+      animation-range:contain 0% exit 55%;
+    }
+    #intro .frame::before{animation-name:portrait-focus}
+  }
+  @supports not ((animation-timeline:view()) and (animation-range:exit 0% exit 100%)){
+    #intro .portrait{
+      --p:var(--portrait-progress,0);
+      --focus:calc(var(--p) * (.45 + var(--p) * (1.65 - 1.1 * var(--p))));
+      transform:scale(calc(1 + var(--push) * var(--focus)));
+    }
+    #intro .frame::before{
+      --frost:calc(var(--haze) + var(--depth) * var(--focus));
+      -webkit-backdrop-filter:blur(var(--frost)) var(--glass-color);
+      backdrop-filter:blur(var(--frost)) var(--glass-color);
+    }
+  }
+}
+/* Keep the page switcher, audio and film controls available across routes. */
+.dock{
+  position:fixed;z-index:20;display:flex;align-items:center;padding:3px;
+  bottom:max(1.18rem,env(safe-area-inset-bottom));right:max(1.6vw,1rem);
+  background:#1d1415cb;border:1px solid #ffecd44f;border-radius:var(--round);
+  backdrop-filter:blur(15px);box-shadow:0 .4rem 1.75rem #0a080924;
+}
+.dock button[hidden]{display:none}
+.dock>button,.dock summary{display:flex;align-items:center;justify-content:center;gap:.55rem;
+  height:2.65rem;min-width:2.65rem;color:var(--ink);border-radius:var(--round);cursor:pointer}
+.dock summary{padding:0 .82rem;list-style:none;font:500 .76rem Plex,monospace;gap:.26rem}
+.dock summary::-webkit-details-marker{display:none}
+.dock summary:focus-visible{outline:2px solid white;outline-offset:.2rem}
+.page-total{color:#dacbbd}
+.dock summary svg{margin-left:.26rem}
+#page-switcher[open] summary svg{rotate:180deg}
+#page-switcher:not([open]) #page-nav{display:none}
+#page-nav{
+ position:absolute;right:0;bottom:calc(100% + .8rem);padding:.62rem;
+ width:min(17.75rem,calc(100vw - 2rem));max-height:calc(100dvh - 6.5rem);overflow:auto;
+ display:grid;grid-template-columns:1fr;gap:0;border:1px solid var(--line);
+ background:#201817fa;border-radius:1.3rem;box-shadow:0 1.3rem 3rem #0d0a0b5c
+}
+#page-nav a{display:flex;align-items:center;gap:1rem;min-height:3rem;padding:.75rem;
+ font-size:.96rem;border-radius:.8rem;text-wrap:nowrap}
+#page-nav a:after{display:none}
+#page-nav a span{color:var(--sub);font:500 .75rem Plex,monospace}
+#page-nav a[aria-current]{background:#ffdebe17;color:var(--peach)}
+#page-nav a[aria-current]::after{display:block;position:static;transform:none;flex:none;
+ margin-left:auto;width:.4rem;height:.4rem;border-radius:50%}
+#page-nav a:focus-visible{outline-offset:-2px}
+#sound{font-size:.85rem;font-weight:550;min-width:7rem;padding:0 .65rem}
+#sound .icon{height:1.35rem;width:1.35rem}
+#sound[aria-pressed=false] .audible,#sound[aria-pressed=true] .muted{display:none}
+#sound[aria-pressed=true]{color:var(--peach)}
+#sound-status:not(:empty){position:fixed;right:1rem;bottom:5.8rem;
+ z-index:21;padding:.85rem 1rem;border-radius:1rem;max-width:calc(100% - 2rem);
+ background:#251715;color:var(--ink);font-size:.9rem}
+footer.page-width{padding-inline-end:max(0px,19rem - var(--gutter))}
+#contact footer nav{gap:clamp(1.2rem,2.5vw,3.5rem)}
+@media(hover:hover) and (pointer:fine){
+ .dock summary:hover,#page-nav a:hover,.dock #sound:hover,.dock #motion:hover{color:var(--peach);background:#fad5bf1f}
+}
+@media(max-width:70rem){
+ #sound{min-width:2.65rem;padding:0}
+ #sound span{display:none}
+ footer.page-width{padding-inline-end:10rem}
+}
+@media(max-width:58rem){
+ .dock{right:.8rem}
+ .dock summary{padding:0 .55rem}
+ footer.page-width{padding-inline-end:11.25rem}
+ #contact footer .brand{font-size:1rem}
+ #contact footer nav{gap:.9rem}
+ #contact footer{font-size:.91rem}
+}
+/* The controls fit in the top margin on the smaller interior pages. */
+@media(max-width:58rem){
+ body:is([data-current="work"],[data-current="moodboard"],[data-current="resume"],[data-current="contact"]) .dock{
+   top:calc(.65rem + env(safe-area-inset-top));bottom:auto
+ }
+ body:not([data-current="intro"]) #page-nav{top:calc(100% + .7rem);bottom:auto}
+ body:not([data-current="intro"]) #page-switcher:not([open]) summary svg{rotate:180deg}
+ body:not([data-current="intro"]) #page-switcher[open] summary svg{rotate:0deg}
+ #contact footer.page-width{padding-inline-end:0}
+ #work,#resume,#contact .thanks{padding-top:max(4.8rem,calc(4.6rem + env(safe-area-inset-top)))}
+}
+@media(min-width:58.01rem) and (max-height:52rem){
+ .resume-sheet{width:min(100%,37rem,59dvh)}
+ #resume{padding-bottom:max(5.25rem,8vh)}
+}
+@media(max-width:49rem){
+ .dock{bottom:calc(.7rem + env(safe-area-inset-bottom));right:.7rem;padding:2px}
+ .dock>button,.dock summary{height:2.5rem;min-width:2.5rem}
+ #sound{min-width:2.5rem}
+ .dock summary{padding-inline:.65rem;font-size:.7rem}
+ .dock summary .page-total{display:none}
+ footer.page-width{padding-inline-end:0;padding-bottom:calc(1.85rem + env(safe-area-inset-bottom))}
+ #contact footer nav{gap:1.65rem}
+ #moodboard{padding-bottom:5.8rem}
+ #work{padding-bottom:5.2rem}
+ #resume{padding-bottom:4.35rem}
+}
+@media(max-width:22.5rem){
+ .baseline{column-gap:.4rem}
+ .next-work{width:2rem}
+ body[data-current="intro"] .dock summary{padding-inline:.2rem;gap:.12rem}
+}

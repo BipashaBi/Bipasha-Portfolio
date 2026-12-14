@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="613" height="613" viewBox="0 0 613 613">
+  <!-- Alpha mask in the original square photo's coordinates. Only the silhouette
+       has a feathered edge. The photograph itself is never filtered. -->
+  <defs>
+    <filter id="edge" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="1.15"/>
+    </filter>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="2.4"/>
+    </filter>
+    <path id="figure" d="M38 624
+      C41 569 49 522 64 483 Q75 452 100 435
+      Q113 427 125 426 C129 414 134 399 139 388
+      C148 369 155 350 160 333 Q171 300 174 275
+      C177 250 180 232 186 218 Q194 189 206 170
+      C221 144 245 117 267 108
+      Q279 101 286 99 Q301 96 314 101
+      Q321 105 329 103 Q346 99 360 106
+      C376 112 390 126 400 142
+      Q418 161 427 190 Q434 207 438 229
+      C443 256 443 280 445 303 Q445 326 453 342
+      Q458 351 464 366 Q469 376 477 393
+      C488 404 496 422 502 439
+      Q511 458 526 470 C554 496 581 521 622 552
+      V625 Z"/>
+  </defs>
+  <g fill="white">
+    <use href="#figure" filter="url(#soft)" opacity=".48"/>
+    <use href="#figure" filter="url(#edge)"/>
+    <!-- The diffuse hair at the left shoulder and a few loose contours. -->
+    <path opacity=".4" filter="url(#soft)" d="M116 428 Q128 409 137 384 Q150 349 159 324
+      Q171 286 175 251 L190 260 L185 409 Z"/>
+    <g fill="none" stroke="white" stroke-linecap="round" opacity=".44" filter="url(#edge)">
+      <path d="M321 105 Q302 92 285 99 Q251 109 223 141 M209 164 Q197 182 185 220
+        M446 286 Q449 323 453 338 M137 385 Q142 371 158 333 M126 425 Q120 426 104 430"/>
+      <path d="M488 413 Q511 432 522 464 M499 433 Q505 441 510 453 M132 400 Q123 411 121 424" stroke-width="1.6"/>
+    </g>
+  </g>
+</svg>

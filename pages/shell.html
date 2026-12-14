@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#241513">
+  <meta name="robots" content="noindex">
+  <title>{{title}}</title>
+  <link rel="icon" href="media/tuxedo-cat.svg">
+  <link rel="preload" href="media/instrument-serif.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="media/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="media/ms-madi.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="stack.css">
+  <script defer src="portfolio.js"></script>
+  <script defer src="site.js"></script>
+  <script defer src="sound.js"></script>
+  <script defer src="stack.js"></script>
+</head>
+<body data-entry="{{id}}">
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0" style="position:absolute">
+ <symbol id="up-right" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M12 2v19m-8-8 8 8 8-8"/></symbol>
+ <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 16v4h18v-4"/></symbol>
+ <symbol id="magnify" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></symbol>
+ <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .8A11.4 11.4 0 0 0 8.4 23c.6.1.8-.25.8-.56v-2.1c-3.17.7-3.83-1.34-3.83-1.34-.52-1.32-1.26-1.67-1.26-1.67-1.04-.7.08-.7.08-.7 1.14.08 1.74 1.18 1.74 1.18 1.02 1.75 2.68 1.25 3.34.95.1-.74.4-1.24.72-1.53-2.52-.28-5.18-1.26-5.18-5.63 0-1.24.44-2.26 1.17-3.06-.12-.29-.5-1.45.11-3.02 0 0 .96-.3 3.14 1.17a10.9 10.9 0 0 1 5.7 0c2.17-1.48 3.13-1.17 3.13-1.17.62 1.57.24 2.73.12 3.02.73.8 1.17 1.82 1.17 3.06 0 4.38-2.66 5.34-5.2 5.62.41.36.78 1.05.78 2.12v3.1c0 .3.2.65.8.55A11.4 11.4 0 0 0 12 .8Z"/></symbol>
+ <symbol id="spark" viewBox="0 0 44 60"><path fill="currentColor" stroke="none" d="M22 0C24 22 28 27 44 30 28 33 24 38 22 60 20 38 16 33 0 30 16 27 20 22 22 0Z"/></symbol>
+ <symbol id="cross" viewBox="0 0 24 24"><path d="m4 4 16 16M4 20 20 4"/></symbol>
+ <symbol id="copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M15 6V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h1"/></symbol>
+</svg>
+<a href="#{{id}}" class="skip">Skip to page content</a>
+<main>
+{{pages}}
+</main>
+<dialog id="resume-reader" aria-label="Bipasha Biswas’s resume">
+ <div class="reader-bar">
+   <a class="textlink" id="reader-pdf" target="_blank" rel="noopener">Open PDF <svg class="icon external" aria-hidden="true"><use href="#up-right"/></svg></a>
+   <div class="reader-zoom" role="group" aria-label="Page zoom">
+     <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
+     <button type="button" id="zoom-reset" title="Fit page to width" aria-label="Fit page to width"><span aria-live="polite">100%</span></button>
+     <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+   </div>
+   <form method="dialog"><button class="close" aria-label="Close document" autofocus><svg class="icon" aria-hidden="true"><use href="#cross"/></svg></button></form>
+ </div>
+ <div class="reader-scroll" tabindex="0" role="region" aria-label="Document pages, use arrow keys to scroll"></div>
+ <div class="reader-info">
+   <span id="reader-title"></span>
+   <a class="textlink" id="reader-download" download>Download <svg class="icon" aria-hidden="true"><use href="#download"/></svg></a>
+ </div>
+</dialog>
+<dialog id="about" aria-labelledby="about-title">
+ <form method="dialog"><button class="close" aria-label="Close about"><svg class="icon"><use href="#cross"/></svg></button></form>
+ <h2 id="about-title">About <em>me</em></h2>
+ <p>I’m interested in how interface choices shape the way people work with software. My projects span collaborative editors, dashboards and the APIs that power them. Outside project work, I take part in hackathons and competitive programming.</p>
+ <h3>Education</h3>
+ <p>B.Tech in Computer Science · KIIT University, 2023–2027</p>
+ <h3>Technical skills</h3>
+ <p>Go, C++, TypeScript, Python, React, Node.js, Express, REST APIs, WebSockets, PostgreSQL, MongoDB, Docker and Git.</p>
+ <h3>Selected achievements</h3>
+ <ul>
+  <li>Top 4.1% in the Goldman Sachs India Hackathon 2026</li>
+  <li>Semifinalist in the Adobe India Hackathon 2025</li>
+  <li>Global rank 36 in CodeChef Starters 245</li>
+ </ul>
+</dialog>
+<aside class="dock" aria-label="Page navigation and playback">
+  <details id="page-switcher">
+    <summary aria-label="Choose a page" title="Choose a page">
+      <span id="page-current">{{number}}</span><span class="page-total"> / 05</span>
+      <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg>
+    </summary>
+    <nav id="page-nav" aria-label="Portfolio pages">
+{{links}}
+    </nav>
+  </details>
+  <button id="sound" type="button" aria-label="Turn sound on" title="Turn sound on" aria-pressed="false" hidden>
+    <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+      <path d="M3 9h4l5-4v14l-5-4H3Z"/>
+      <path class="muted" d="m16 10 5 5m0-5-5 5"/>
+      <path class="audible" d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/>
+    </svg>
+    <span>Sound off</span>
+  </button>
+  <button type="button" id="motion" hidden aria-label="Pause backgrounds">
+ <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true">
+  <path class="pause" d="M6 4h4v16H6zm8 0h4v16h-4z"/>
+  <path class="play" d="M7 3 21 12 7 21Z"/>
+ </svg>
+</button>
+</aside>
+<div id="sound-status" role="status"></div>
+</body>
+</html>
