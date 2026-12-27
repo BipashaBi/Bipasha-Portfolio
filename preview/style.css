@@ -142,15 +142,15 @@ h2 em{display:inline-block;font-size:1.13em;line-height:.8;rotate:-5deg;margin-l
 .project{--edge:clamp(1.5rem,2.8vw,3.5rem);--accent:#efc198;--panel:#33211d;--tint:#a36b51;--tone:#5b3529;
   background:#0e18262e;border-radius:1.6rem;overflow:hidden;display:flex;flex-direction:column;position:relative;isolation:isolate;
   box-shadow:inset 0 0 0 1px #fae0bd23;transition:box-shadow .4s var(--ease);container-type:inline-size}
-.project:first-child{grid-column:1/-1;display:grid;grid-template-columns:45fr 55fr;--edge:clamp(2rem,3.5vw,3.5rem)}
-.project:first-child .project-visual{grid-column:2;grid-row:1;aspect-ratio:auto}
-.project:first-child .project-copy{justify-content:center;padding-block:calc(var(--edge)*1.2)}
+:is(#syncspace, #splitpay){grid-column:1/-1;display:grid;grid-template-columns:45fr 55fr;--edge:clamp(2rem,3.5vw,3.5rem)}
+:is(#syncspace, #splitpay) .project-visual{grid-column:2;grid-row:1;aspect-ratio:auto}
+:is(#syncspace, #splitpay) .project-copy{justify-content:center;padding-block:calc(var(--edge)*1.2)}
 .project-visual{overflow:hidden;display:grid;place-items:center;position:relative;isolation:isolate;aspect-ratio:1.88;
   background:linear-gradient(130deg,color-mix(in srgb,var(--tint) 25%,transparent),color-mix(in srgb,var(--tone) 30%,transparent))}
-#syncspace{--panel:#162939;--tone:#436583;--tint:#5083a9;--accent:#ffd0a3}
+:is(#syncspace, #splitpay){--panel:#162939;--tone:#436583;--tint:#5083a9;--accent:#ffd0a3}
 .screen{width:76%;aspect-ratio:1.78;box-shadow:0 25px 50px -15px #140b0a9e,0 2px 14px #1c0e1430;transform:perspective(1400px) rotateY(-8deg) rotateX(4deg) rotateZ(-3deg);transition:transform .7s var(--ease);border-radius:.6rem;overflow:hidden;background:#fff}
 .screen img{object-fit:cover;width:100%;height:100%;object-position:50% 8%}
-#syncspace .screen{width:82%;border:5px solid #fff9f2}
+:is(#syncspace, #splitpay) .screen{width:82%;border:5px solid #fff9f2}
 #sentinel{--tint:#587a93;--tone:#223146;--panel:#21232d;--accent:#b4dafa}
 #sentinel .screen{background:#080811}
 #doudou{--panel:#321d17;--accent:#ffbd89}
@@ -289,8 +289,8 @@ dialog li::marker{color:var(--peach)}
  .signoff-photo .g2{left:-10%}
  .thanks{grid-template-columns:27% 1fr;gap:6%}
  .hero .actions,.mood-layout .actions{gap:1.35rem;font-size:.96rem}
- .project:first-child{grid-template-columns:1fr 1fr}
- .project:first-child .project-copy{padding:var(--edge)}
+ :is(#syncspace, #splitpay){grid-template-columns:1fr 1fr}
+ :is(#syncspace, #splitpay) .project-copy{padding:var(--edge)}
  .mood-layout{gap:3%}
  .mood-copy h2{font-size:8.1vw}
 }
@@ -304,9 +304,9 @@ dialog li::marker{color:var(--peach)}
  h1{font-size:12.8vw}
  .bio{font-size:1.03rem}
  .portrait{width:34vw}
- .project:first-child{--edge:1.55rem}
- .project:first-child h3{font-size:2.7rem}
- .project:first-child .description{font-size:1rem}
+ :is(#syncspace, #splitpay){--edge:1.55rem}
+ :is(#syncspace, #splitpay) h3{font-size:2.7rem}
+ :is(#syncspace, #splitpay) .description{font-size:1rem}
  .project .links{column-gap:1.1rem}
  .project .links .textlink{font-size:.9rem}
  .project .tags li{font-size:.75rem}
@@ -373,11 +373,11 @@ dialog li::marker{color:var(--peach)}
  .work-heading{gap:.65rem;margin-bottom:1.8rem;align-items:start;flex-direction:column}
  .work-heading .textlink{font-size:.96rem}
  .project-grid{grid-template-columns:minmax(0,1fr);gap:1.6rem}
- .project,.project:first-child{display:flex;--edge:clamp(1.35rem,5.9vw,2rem);border-radius:1.3rem}
- .project:first-child .project-visual{aspect-ratio:1.88}
- .project h3,.project:first-child h3{font-size:clamp(2.25rem,10.5cqw,3.2rem)}
+ .project,:is(#syncspace, #splitpay){display:flex;--edge:clamp(1.35rem,5.9vw,2rem);border-radius:1.3rem}
+ :is(#syncspace, #splitpay) .project-visual{aspect-ratio:1.88}
+ .project h3,:is(#syncspace, #splitpay) h3{font-size:clamp(2.25rem,10.5cqw,3.2rem)}
  .project .links{column-gap:1.35rem}
- .project:first-child .project-copy{padding-bottom:calc(var(--edge)*.8)}
+ :is(#syncspace, #splitpay) .project-copy{padding-bottom:calc(var(--edge)*.8)}
  .tags{margin-block:1rem 1.45rem}
  .mood-layout{display:flex;flex-direction:column;text-align:center;gap:clamp(3.25rem,11vw,4.5rem)}
  .mood-copy{display:flex;flex-direction:column;align-items:center}
@@ -463,7 +463,7 @@ dialog li::marker{color:var(--peach)}
 @media(max-width:23rem){
  .project-copy .links{justify-content:space-between;column-gap:.65rem}
  .project-copy .links .textlink{font-size:.865rem}
- #syncspace .links .external{display:none}
+ :is(#syncspace, #splitpay) .links .external{display:none}
 }
 @media(max-width:49rem) and (max-height:47rem){
  header{padding-block:.8rem}
@@ -488,4 +488,77 @@ dialog li::marker{color:var(--peach)}
  .hero{padding-block:.75rem}
  .art{margin-top:1.2rem}
  .bio{margin-block:1rem 1.15rem}
+}
+/* SplitPay — Translucent charcoal theme */
+
+#splitpay {
+  --panel: #1c1c1e;
+  --tone: #383838;
+  --tint: #505050;
+  --accent: #ffd0a3;
+}
+
+#splitpay .project-copy {
+  background: rgba(22, 22, 24, 0.70);
+}
+
+#splitpay .project-visual {
+  background: rgba(35, 35, 38, 0.22);
+}
+
+#splitpay .screen {
+  border: 5px solid #fff9f2;
+}
+@media (width > 49rem) {
+  #projects > .project {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
+    --edge: clamp(2rem, 3.5vw, 3.5rem);
+  }
+
+  #projects .project-visual {
+    grid-area: 1 / 2;
+    aspect-ratio: auto;
+  }
+
+  #projects .project-copy {
+    grid-area: 1 / 1;
+    justify-content: center;
+    padding-block: calc(var(--edge) * 1.2);
+  }
+
+  #projects .project:not(#doudou) .screen {
+    width: 82%;
+  }
+
+  #sentinel h3 {
+    font-size: min(3.7rem, 6.2cqw);
+  }
+}
+
+/* Tablet layout */
+
+@media (49rem < width <= 68rem) {
+  #projects > .project {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #projects .project-copy {
+    padding: var(--edge);
+  }
+}
+
+@media (49rem < width <= 58rem) {
+  #projects > .project {
+    --edge: 1.55rem;
+  }
+
+  #projects .project h3 {
+    font-size: 2.7rem;
+  }
+
+  #projects .description {
+    font-size: 1rem;
+  }
 }

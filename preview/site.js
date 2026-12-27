@@ -106,7 +106,9 @@ for(const [element, config] of surfaces){
     video.muted = video.defaultMuted = video.loop = video.playsInline = true;
     video.disablePictureInPicture = true;
     video.preload = 'none';
-    if(config.posterUrl) video.poster = config.posterUrl;
+    if (config.posterUrl && element.id === document.body.dataset.entry) {
+      video.poster = config.posterUrl;
+    }
     layer.append(video);
     element.prepend(layer);
     player.video = video;
@@ -116,6 +118,9 @@ for(const [element, config] of surfaces){
 
 function syncPlayer(element, player){
   const { config, gif, video, visible } = player;
+  if (visible && video && config.posterUrl && !video.hasAttribute("poster")) {
+    video.poster = config.posterUrl;
+  }
   const play = visible && !document.hidden && !reader.open && !paused && !reduced.matches;
   // GIFs cannot pause. Remove them to reveal the original still or project preview.
   if(gif){

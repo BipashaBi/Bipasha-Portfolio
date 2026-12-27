@@ -1,0 +1,9 @@
+# Bipasha Biswas
+
+> Full stack developer and web designer based in Bhubaneswar, India.
+
+## Portfolio
+
+- [Home](https://bipasha-biswas.pages.dev/): About Bipasha Biswas.
+- [Selected work](https://bipasha-biswas.pages.dev/selected-work): Projects, demos and source code.
+- [Resume](https://bipasha-biswas.pages.dev/resume): Skills, experience and education.

@@ -1,19 +1,9 @@
-# Cloudflare
 .wrangler/
-.dev.vars
-.dev.vars.*
-
-# Environment variables
+node_modules/
 .env
 .env.*
-
-# Dependencies
-node_modules/
-
-# Python cache
-__pycache__/
-*.pyc
-
-# Operating system files
-.DS_Store
-Thumbs.db
+.dev.vars
+.dev.vars.*
+splitpay-card/backup-*/
+portfolio-speed/dist/
+portfolio-speed/.built

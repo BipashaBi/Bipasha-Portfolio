@@ -16,7 +16,10 @@ const portfolio = {
   intro: {
     track: 'introduction',
     locationUrl: '/api/location',
-    videoUrl: 'media/intro.mp4?v=3', posterUrl: 'media/intro.jpg?v=3',
+    videoUrl: matchMedia('(max-width: 49rem) and (orientation: portrait)').matches
+      ? 'media/intro-mobile-v2.mp4'
+      : 'media/intro.mp4?v=3',
+    posterUrl: 'media/intro.jpg?v=3',
     hasGifBackground: false, gifUrl: ''
   },
   work: {
@@ -26,7 +29,7 @@ const portfolio = {
   },
   resume: {
     track: 'workAndResume',
-    videoUrl: 'media/resume.mp4?v=3', posterUrl: 'media/resume.jpg?v=3',
+    videoUrl: 'media/resume.mp4?v=3', posterUrl: 'media/resume.webp',
     hasGifBackground: false, gifUrl: '',
     // Keep the original PDF and its single-page vector preview together.
     pdfUrl: 'media/Bipasha-Biswas-Resume.pdf?v=1ed3118e', pageUrl: 'media/resume-page.svg?v=1ed3118e',
@@ -59,13 +62,20 @@ const portfolio = {
   projects: [
     {
       title: 'SyncSpace', category: 'Real-time collaboration', id: 'syncspace',
-      description: 'Write together in the same document. Share a link, see where teammates are typing, and pick up where you left off with autosave.',
+      description: 'Write documents, build slides and edit spreadsheets together in real time. Share a view-only link or invite teammates to edit.',
       stack: ['Go', 'WebSockets', 'React', 'MongoDB'],
-      repo: github+'SyncSpace', demo: 'https://syncspace.bipashab497.workers.dev/', study: home+'work/syncspace/',
-      image: 'media/syncspace.jpg', hasGifBackground: false, gifUrl: ''
+      repo: github+'SyncSpace', demo: 'https://syncspace.bipashab497.workers.dev/',
+      image: 'media/syncspace-workspace.png', hasGifBackground: false, gifUrl: ''
     },
     {
-      title: 'SentinelDocs', category: 'Document forensics', id:'sentinel',
+      title: 'SplitPay', category: 'UPI payment simulator', id: 'splitpay',
+      description: 'Split a bill into smaller payments, each with its own QR code. Track the balance and match payments in the merchant dashboard.',
+      stack: ['React', 'TypeScript', 'Firebase Auth', 'Vite'],
+      repo: github+'SplitPay', demo: 'https://bipashabi.github.io/SplitPay/#/home',
+      image: 'media/splitpay.webp', hasGifBackground: false, gifUrl: ''
+    },
+    {
+      title: 'SentinelDocs', category: 'Hackathon Project', id:'sentinel',
       description: 'Six AI agents check a document for signs of tampering. A final agent weighs the evidence and explains the verdict.',
       stack: ['Python', 'FastAPI', 'PyMuPDF', 'JavaScript'],
       repo: github+'SentinelDocs', demo: 'https://genuine-pasca-c5c72b.netlify.app/',
@@ -76,20 +86,23 @@ const portfolio = {
       description: 'A 3D cat drawn with points and tiny lines of fur. Doudou blinks, follows your cursor and purrs when you click.',
       stack: ['WebGL', 'JavaScript', 'Web Audio'],
       repo: github+'Doudou-Cat',
-      image: 'media/doudou.png', hasGifBackground: false, gifUrl: ''
+      demo: 'https://bipashabi.github.io/Doudou-Cat/',
+      image: 'media/doudou.webp', hasGifBackground: false, gifUrl: ''
     },
     {
       title: 'TaskFlow', category: 'API design', id:'taskflow',
       description: 'A task management API with role-based permissions and a React console for creating, assigning and tracking tasks.',
       stack: ['Node.js', 'Express', 'MongoDB', 'Docker'],
-      repo: github+'TaskFlow', study: home+'work/taskflow/',
+      repo: github+'TaskFlow',
+      demo: 'https://bipashabi.github.io/TaskFlow/',
       image: 'media/taskflow.webp', hasGifBackground: false, gifUrl: ''
     },
     {
       title: 'SmartERP', category: 'Business software', id:'smarterp',
       description: 'A keyboard-first workspace for billing, stock and accounting. Switch between companies without leaving your workflow.',
       stack: ['Next.js', 'Express', 'PostgreSQL', 'PDFKit'],
-      repo: github+'smart-erp', study: home+'work/smart-erp/',
+      repo: github+'smart-erp',
+      demo: 'https://bipashabi.github.io/smart-erp/',
       image: 'media/smarterp.webp', hasGifBackground: false, gifUrl: ''
     }
   ]
