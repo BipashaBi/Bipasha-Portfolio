@@ -32,7 +32,8 @@ const portfolio = {
     videoUrl: 'media/resume.mp4?v=3', posterUrl: 'media/resume.webp',
     hasGifBackground: false, gifUrl: '',
     // Keep the original PDF and its single-page vector preview together.
-    pdfUrl: 'media/Bipasha-Biswas-Resume.pdf?v=1ed3118e', pageUrl: 'media/resume-page.svg?v=1ed3118e',
+    pdfUrl: 'media/Bipasha-Biswas-Resume.pdf?v=2',
+    pageUrl: 'media/resume-page.svg?v=2',
     // The percentages are taken from the resume. Each mark sheet includes both sides.
     results: [
       {
