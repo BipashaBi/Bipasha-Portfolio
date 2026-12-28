@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&display=swap&text=Bipasha');
 @font-face{font-family:Instrument;src:url('media/instrument-sans.woff2');font-weight:400 700;font-display:swap}
 @font-face{font-family:SerifDisplay;src:url('media/instrument-serif.ttf');font-display:swap}
 @font-face{font-family:Madi;src:url('media/ms-madi.woff2');font-display:swap}
@@ -586,4 +587,19 @@ dialog li::marker{color:var(--peach)}
 #acra .screen {
   background: #020617;
   border: 1px solid #75edc65c;
+}
+/* Introduction — Name typography */
+
+
+#name {
+  font-family: 'Cormorant Garamond', SerifDisplay, serif;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  color: #fff1df;
+}
+
+@media (width > 49rem), (height > 43.5rem) {
+  #name em {
+    margin-left: 1.05em;
+  }
 }
