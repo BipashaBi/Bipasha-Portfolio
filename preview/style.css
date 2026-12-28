@@ -562,3 +562,21 @@ dialog li::marker{color:var(--peach)}
     font-size: 1rem;
   }
 }
+/* ACRA — Translucent navy and mint theme */
+
+#acra {
+  --panel: #08162b;
+  --tone: #132945;
+  --tint: #108c7b;
+  --accent: #75edc6;
+}
+
+#acra h3 {
+  font-size: clamp(2rem, 5.5cqw, 3.7rem);
+  text-wrap: balance;
+}
+
+#acra .screen {
+  background: #020617;
+  border: 1px solid #75edc65c;
+}

@@ -104,6 +104,18 @@ const portfolio = {
       repo: github+'smart-erp',
       demo: 'https://bipashabi.github.io/smart-erp/',
       image: 'media/smarterp.webp', hasGifBackground: false, gifUrl: ''
+    },
+    {
+      title: 'AI Code Review Assistant',
+      category: 'Developer tools',
+      id: 'acra',
+      description: 'Paste code or upload a JavaScript or Python file. See which lines need attention and get AI suggestions to fix them.',
+      stack: ['Next.js', 'Node.js', 'Express', 'PostgreSQL'],
+      repo: github+'ai-code-review-assistant',
+      demo: 'https://bipashabi.github.io/ai-code-review-assistant/',
+      image: 'media/acra.png',
+      hasGifBackground: false,
+      gifUrl: ''
     }
   ]
 };
