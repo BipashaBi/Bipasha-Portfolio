@@ -163,8 +163,15 @@ h2 em{display:inline-block;font-size:1.13em;line-height:.8;rotate:-5deg;margin-l
 .project-copy{background:#161f29db;background:color-mix(in srgb,var(--panel) 84%,transparent);
   display:flex;flex-direction:column;flex:1;padding:var(--edge);padding-bottom:calc(var(--edge) * .8)}
 .project-copy .label{color:var(--accent);font-size:clamp(.67rem,2cqw,.78rem);gap:.95em;letter-spacing:.115em}
-.project-copy .label span{display:flex;align-items:center;gap:inherit}
-.project-copy .label span:after{content:"";height:1px;width:2em;background:currentColor;opacity:.75}
+.project-copy .label span {
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+
+.project-copy .label span::after {
+  content: ":";
+}
 .project h3{font-size:clamp(2.2rem,8.5cqw,3.7rem);font-weight:500;line-height:1.15;letter-spacing:-.05em;margin:.45em 0 .26em}
 .project .description{color:#eaded6;line-height:1.6;font-size:clamp(1rem,3cqw,1.125rem);max-width:49ch;text-wrap:pretty}
 .tags,.links{list-style:none;display:flex;flex-wrap:wrap;padding:0}
