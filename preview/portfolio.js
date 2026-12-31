@@ -89,7 +89,7 @@ const portfolio = {
   description: 'Create short links and QR codes, set expiry dates and track clicks from one dashboard.',
   stack: ['Java 21', 'Spring Boot', 'PostgreSQL', 'Docker'],
   repo: github+'Trim',
-  demo: 'PASTE_YOUR_RENDER_URL_HERE',
+  demo: 'https://trim-url-shortener-uski.onrender.com/',
   study: 'https://bipashabi.github.io/Trim/',
   image: 'https://bipashabi.github.io/Trim/trim-share.png',
   hasGifBackground: false,
