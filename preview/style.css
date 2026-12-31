@@ -154,10 +154,22 @@ h2 em{display:inline-block;font-size:1.13em;line-height:.8;rotate:-5deg;margin-l
 :is(#syncspace, #splitpay) .screen{width:82%;border:5px solid #fff9f2}
 #sentinel{--tint:#587a93;--tone:#223146;--panel:#21232d;--accent:#b4dafa}
 #sentinel .screen{background:#080811}
-#doudou{--panel:#321d17;--accent:#ffbd89}
-#doudou .project-visual{background:#170f17a1}
-#doudou .screen{width:100%;height:100%;aspect-ratio:auto;transform:none;mix-blend-mode:screen;background:black;box-shadow:none;position:absolute}
-#doudou .screen img{object-fit:contain;object-position:center}
+#trim {
+  --tint: #319b81;
+  --tone: #124c40;
+  --panel: #102e27;
+  --accent: #85e4c2;
+}
+
+#trim .screen {
+  aspect-ratio: 1200 / 630;
+  background: #fff;
+}
+
+#trim .screen img {
+  object-fit: contain;
+  object-position: center;
+}
 #taskflow{--tint:#af8eb1;--tone:#51364e;--panel:#2d1f2b;--accent:#efc6eb}
 #taskflow .screen{transform:perspective(1300px) rotateY(7deg) rotateZ(3deg)}
 #smarterp{--tint:#7d9380;--tone:#293e38;--panel:#1e2a28;--accent:#c4dfbe}
