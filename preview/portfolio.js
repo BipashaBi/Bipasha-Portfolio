@@ -90,7 +90,6 @@ const portfolio = {
   stack: ['Java 21', 'Spring Boot', 'PostgreSQL', 'Docker'],
   repo: github+'Trim',
   demo: 'https://trim-url-shortener-uski.onrender.com/',
-  study: 'https://bipashabi.github.io/Trim/',
   image: 'https://bipashabi.github.io/Trim/trim-share.png',
   hasGifBackground: false,
   gifUrl: ''
