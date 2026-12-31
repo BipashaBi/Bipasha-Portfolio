@@ -82,14 +82,19 @@ const portfolio = {
       repo: github+'SentinelDocs', demo: 'https://genuine-pasca-c5c72b.netlify.app/',
       image: 'media/sentinel.jpg', hasGifBackground: false, gifUrl: ''
     },
-    {
-      title: 'Doudou Cat', category: 'Creative coding', id:'doudou',
-      description: 'A 3D cat drawn with points and tiny lines of fur. Doudou blinks, follows your cursor and purrs when you click.',
-      stack: ['WebGL', 'JavaScript', 'Web Audio'],
-      repo: github+'Doudou-Cat',
-      demo: 'https://bipashabi.github.io/Doudou-Cat/',
-      image: 'media/doudou.webp', hasGifBackground: false, gifUrl: ''
-    },
+{
+  title: 'Trim',
+  category: 'Distributed URL shortener',
+  id: 'trim',
+  description: 'Create short links and QR codes, set expiry dates and track clicks from one dashboard.',
+  stack: ['Java 21', 'Spring Boot', 'PostgreSQL', 'Docker'],
+  repo: github+'Trim',
+  demo: 'PASTE_YOUR_RENDER_URL_HERE',
+  study: 'https://bipashabi.github.io/Trim/',
+  image: 'https://bipashabi.github.io/Trim/trim-share.png',
+  hasGifBackground: false,
+  gifUrl: ''
+},
     {
       title: 'TaskFlow', category: 'API design', id:'taskflow',
       description: 'A task management API with role-based permissions and a React console for creating, assigning and tracking tasks.',
