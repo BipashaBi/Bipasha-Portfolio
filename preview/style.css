@@ -615,3 +615,42 @@ dialog li::marker{color:var(--peach)}
     margin-left: 1.05em;
   }
 }
+/* Introduction — 80% desktop layout */
+@media (min-width: 75rem) and (min-height: 37rem) {
+  #intro {
+    --story: min(82%, 64rem);
+    font-size: 80%;
+  }
+
+  #intro .page-width {
+    max-width: 74.4rem;
+  }
+
+  #intro .brand {
+    font-size: 1.12rem;
+  }
+
+  #intro .role {
+    font-size: min(.9vw, .704rem);
+  }
+
+  #intro .bio {
+    font-size: min(1.3vw, 1.024rem);
+  }
+
+  #intro .baseline {
+    font-size: .632rem;
+  }
+
+  #intro .portrait {
+    max-width: 24.4rem;
+  }
+
+  #intro #name {
+    font-size: clamp(5.28rem, min(11.85vw, 19dvh), 9.28rem);
+  }
+
+  body[data-current="intro"] .dock {
+    zoom: 80%;
+  }
+}
